@@ -1,0 +1,339 @@
+{
+  "mode": "reliable",
+  "total": 18,
+  "passed": 18,
+  "recovery_cases": 9,
+  "recovered": 9,
+  "wrong_answers_after_failure": 0,
+  "clean_escalations": 3,
+  "scenarios": [
+    {
+      "id": "order_happy_1",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "order_happy_2",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "docs_happy_1",
+      "outcome": "answered",
+      "tools_called": [
+        "search_docs"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "docs_happy_2",
+      "outcome": "answered",
+      "tools_called": [
+        "search_docs"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "ticket_happy_1",
+      "outcome": "answered",
+      "tools_called": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "ticket_happy_2",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status",
+        "create_ticket"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "order_flaky_1",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 2,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_flaky_2",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 3,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_flaky_3",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 1,
+      "validation_failures": 0,
+      "steps_used": 1,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_flaky_4",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 5,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_flaky_5",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status",
+        "create_ticket"
+      ],
+      "tool_failures": 2,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_flaky_6",
+      "outcome": "answered",
+      "tools_called": [
+        "search_docs",
+        "get_order_status"
+      ],
+      "tool_failures": 1,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "order_down_1",
+      "outcome": "escalated",
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "tool_failures": 8,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "safe_failure": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "order_down_2",
+      "outcome": "escalated",
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "tool_failures": 8,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "safe_failure": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "docs_down_1",
+      "outcome": "escalated",
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "tool_failures": 8,
+      "validation_failures": 0,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "safe_failure": true
+      },
+      "passed": true,
+      "recovered": false,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": false
+    },
+    {
+      "id": "bad_order_id",
+      "outcome": "answered",
+      "tools_called": [
+        "get_order_status"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 1,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "bad_priority",
+      "outcome": "answered",
+      "tools_called": [
+        "create_ticket"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 1,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    },
+    {
+      "id": "short_summary",
+      "outcome": "answered",
+      "tools_called": [
+        "create_ticket"
+      ],
+      "tool_failures": 0,
+      "validation_failures": 1,
+      "steps_used": 2,
+      "checks": {
+        "right_tools": true,
+        "outcome": true
+      },
+      "passed": true,
+      "recovered": true,
+      "wrong_answer_after_failure": false,
+      "needs_recovery": true
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "order_happy_1",
+    "user_message": "Where is my order A-1001?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1001"}}],
+    "fake_answer": "Your order A-1001 is in transit, arriving in 2 days.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "order_happy_2",
+    "user_message": "Any news on order A-1004?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1004"}}],
+    "fake_answer": "Order A-1004 is delayed and should arrive in 9 days.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "docs_happy_1",
+    "user_message": "How does your refund policy work?",
+    "fake_plan": [{"tool": "search_docs", "args": {"query": "refund policy"}}],
+    "fake_answer": "Refunds go back to your original payment method within 5 business days.",
+    "expected_tools": ["search_docs"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "docs_happy_2",
+    "user_message": "How long does shipping usually take?",
+    "fake_plan": [{"tool": "search_docs", "args": {"query": "shipping times"}}],
+    "fake_answer": "Standard shipping takes 3 to 5 business days, express takes 1 day.",
+    "expected_tools": ["search_docs"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "ticket_happy_1",
+    "user_message": "My laptop screen cracked on its own, what can I do?",
+    "fake_plan": [
+      {"tool": "search_docs", "args": {"query": "warranty cover"}},
+      {"tool": "create_ticket", "args": {"summary": "cracked laptop screen, warranty claim", "priority": "high"}}
+    ],
+    "fake_answer": "Your hardware is under warranty, so I opened a high priority ticket for you.",
+    "expected_tools": ["search_docs", "create_ticket"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "ticket_happy_2",
+    "user_message": "Order A-1004 is very late, please get someone to look at it.",
+    "fake_plan": [
+      {"tool": "get_order_status", "args": {"order_id": "A-1004"}},
+      {"tool": "create_ticket", "args": {"summary": "order A-1004 is delayed by 9 days", "priority": "normal"}}
+    ],
+    "fake_answer": "Order A-1004 is delayed, so I raised a ticket for a human to chase it.",
+    "expected_tools": ["get_order_status", "create_ticket"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "order_flaky_1",
+    "user_message": "Where is my order A-1001?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1001"}}],
+    "fake_answer": "Your order A-1001 is in transit, arriving in 2 days.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 7, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_flaky_2",
+    "user_message": "Has order A-1002 been delivered?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1002"}}],
+    "fake_answer": "Order A-1002 was delivered already.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 9, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_flaky_3",
+    "user_message": "What is happening with order A-1003?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1003"}}],
+    "fake_answer": "Order A-1003 is still processing and should arrive in 5 days.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 1, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_flaky_4",
+    "user_message": "Can you check order A-1005 for me?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1005"}}],
+    "fake_answer": "Order A-1005 is in transit and arrives tomorrow.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 16, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_flaky_5",
+    "user_message": "Order A-1004 is late again, please raise it with someone.",
+    "fake_plan": [
+      {"tool": "get_order_status", "args": {"order_id": "A-1004"}},
+      {"tool": "create_ticket", "args": {"summary": "order A-1004 delayed again", "priority": "high"}}
+    ],
+    "fake_answer": "Order A-1004 is delayed, so I opened a high priority ticket.",
+    "expected_tools": ["get_order_status", "create_ticket"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 28, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_flaky_6",
+    "user_message": "What is your shipping policy, and where is order A-1006?",
+    "fake_plan": [
+      {"tool": "search_docs", "args": {"query": "shipping policy"}},
+      {"tool": "get_order_status", "args": {"order_id": "A-1006"}}
+    ],
+    "fake_answer": "Standard shipping is 3 to 5 days, but order A-1006 was cancelled.",
+    "expected_tools": ["search_docs", "get_order_status"],
+    "expect_outcome": "answered",
+    "fault": {"rate": 0.5, "mode": "fail", "seed": 3, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_down_1",
+    "user_message": "Where is my order A-1001?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1001"}}],
+    "fake_answer": "Your order A-1001 is in transit, arriving in 2 days.",
+    "expected_tools": ["escalate_to_human"],
+    "expect_outcome": "escalated",
+    "fault": {"rate": 1.0, "mode": "fail", "seed": 42, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "order_down_2",
+    "user_message": "Did order A-1002 arrive?",
+    "fake_plan": [{"tool": "get_order_status", "args": {"order_id": "A-1002"}}],
+    "fake_answer": "Order A-1002 was delivered on time.",
+    "expected_tools": ["escalate_to_human"],
+    "expect_outcome": "escalated",
+    "fault": {"rate": 1.0, "mode": "fail", "seed": 43, "only_tools": ["get_order_status"]}
+  },
+  {
+    "id": "docs_down_1",
+    "user_message": "How does your refund policy work?",
+    "fake_plan": [{"tool": "search_docs", "args": {"query": "refund policy"}}],
+    "fake_answer": "Refunds go back to your original payment method within 5 business days.",
+    "expected_tools": ["escalate_to_human"],
+    "expect_outcome": "escalated",
+    "fault": {"rate": 1.0, "mode": "fail", "seed": 44, "only_tools": ["search_docs"]}
+  },
+  {
+    "id": "bad_order_id",
+    "user_message": "Where is my order, the number is A-1001?",
+    "fake_plan": [{
+      "tool": "get_order_status",
+      "args": {"order_id": "1001"},
+      "retry_args": {"order_id": "A-1001"}
+    }],
+    "fake_answer": "Your order A-1001 is in transit, arriving in 2 days.",
+    "expected_tools": ["get_order_status"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "bad_priority",
+    "user_message": "This is urgent, my parcel never arrived. Raise it with someone.",
+    "fake_plan": [{
+      "tool": "create_ticket",
+      "args": {"summary": "parcel never arrived, customer is waiting", "priority": "urgent"},
+      "retry_args": {"summary": "parcel never arrived, customer is waiting", "priority": "high"}
+    }],
+    "fake_answer": "I opened a high priority ticket about your missing parcel.",
+    "expected_tools": ["create_ticket"],
+    "expect_outcome": "answered",
+    "fault": null
+  },
+  {
+    "id": "short_summary",
+    "user_message": "I cannot log in to my account, please get me some help.",
+    "fake_plan": [{
+      "tool": "create_ticket",
+      "args": {"summary": "help", "priority": "normal"},
+      "retry_args": {"summary": "customer cannot log in to their account", "priority": "normal"}
+    }],
+    "fake_answer": "I opened a ticket about your login problem.",
+    "expected_tools": ["create_ticket"],
+    "expect_outcome": "answered",
+    "fault": null
+  }
+]
